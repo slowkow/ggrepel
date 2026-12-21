@@ -17,6 +17,23 @@ with_seed_null <- function(seed, code) {
 
 .pt <- 72.27 / 25.4
 
+repel_panel_ratio <- function() {
+  width <- convertWidth(unit(1, "npc"), "inch", valueOnly = TRUE)
+  height <- convertHeight(unit(1, "npc"), "inch", valueOnly = TRUE)
+  if (width <= 0 || height <= 0) {
+    rlang::abort(c(
+      "The plot panel has zero width or height.",
+      "i" = "Increase the plot dimensions or reduce the size of the legend."
+    ))
+  }
+
+  ratio <- width / height
+  if (ratio > 1) {
+    ratio <- ratio ^ (1 / (1.15 * ratio))
+  }
+  ratio
+}
+
 "%||%" <- function(a, b) {
   if (!is.null(a)) a else b
 }
