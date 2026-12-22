@@ -478,8 +478,9 @@ makeLabelRepelGrobs <- function(
   # Measure text dimensions with text.gp so box.padding does not shift
   # justified labels and text stays centered inside its rounded rectangle.
   t_base <- textGrob(label = label, gp = text.gp)
-  text_width <- grobWidth(t_base)
-  text_height <- grobHeight(t_base)
+  # Convert to inches once, so grid does not measure the text again for each unit.
+  text_width <- convertWidth(grobWidth(t_base), "inches")
+  text_height <- convertHeight(grobHeight(t_base), "inches")
 
   t <- textGrob(
     label,
