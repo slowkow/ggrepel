@@ -127,3 +127,39 @@ See the [examples] page to learn more about how to use ggrepel in your project.
 
 [examples]: https://ggrepel.slowkow.com/articles/examples.html
 
+### Extract labels drawn by a plot
+
+The built layer contains its input labels. If `max.overlaps` excludes some of them, draw the plot and call `grid::grid.force()` on that device before looking up the label grobs. The device size and fonts affect which labels are drawn. The example uses a five-inch PDF device and the grob names produced by `geom_text_repel()`.
+
+```{r drawn-labels, echo=TRUE, fig.keep='none'}
+points <- data.frame(
+  x = c(0, 2, 3, rep(1, 8)),
+  y = c(0, 3, 0, rep(1, 8)),
+  label = c("left", "top", "right", paste0("cluster-", 1:8))
+)
+p <- ggplot(points, aes(x, y, label = label)) +
+  geom_point() +
+  geom_text_repel(seed = 42, max.overlaps = 1)
+
+drawn_labels <- function(plot, width = 5, height = 5) {
+  grDevices::pdf(NULL, width = width, height = height)
+  on.exit(grDevices::dev.off())
+  print(plot)
+  grid::grid.force()
+
+  grobs <- grid::grid.ls(print = FALSE)
+  is_label <- grepl("^textrepelgrob[0-9]+$", grobs[["name"]])
+  if (!any(is_label)) {
+    return(character())
+  }
+  paths <- paste(grobs[["gPath"]][is_label], grobs[["name"]][is_label], sep = "::")
+  vapply(paths, function(path) {
+    grid::grid.get(path, strict = TRUE)[["label"]]
+  }, character(1), USE.NAMES = FALSE)
+}
+
+drawn_labels(p)
+```
+
+For a plot already displayed, run the grid commands on the active device after drawing it. The lookup uses each grob's full path so labels in different panels can have the same grob name.
+
