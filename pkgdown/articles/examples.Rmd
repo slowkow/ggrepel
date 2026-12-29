@@ -278,6 +278,43 @@ p2 <- ggplot(dat4, aes(x, y, label = label)) +
 gridExtra::grid.arrange(p1, p2, ncol = 2)
 ```
 
+### Get the labels drawn by a plot
+
+When `max.overlaps` hides some of the labels, we might want to know which ones
+were drawn. ggrepel chooses the labels while the plot is being drawn, so the
+result depends on the plot size and the fonts.
+
+Draw the plot, call `grid::grid.force()`, and then collect the text from the
+label grobs. This works for `geom_text_repel()` and `geom_label_repel()`:
+
+```{r drawn_labels, echo=TRUE}
+drawn_labels <- function(plot, width = 5, height = 5) {
+  # Draw on a temporary device with a known size (in inches).
+  grDevices::pdf(NULL, width = width, height = height)
+  on.exit(grDevices::dev.off())
+  print(plot)
+  grid::grid.force()
+  grobs <- grid::grid.get("^textrepelgrob[0-9]+$", grep = TRUE, global = TRUE)
+  vapply(grobs, function(g) as.character(g$label), character(1))
+}
+
+dat5 <- data.frame(
+  x = c(0, 2, 3, rep(1, 8)),
+  y = c(0, 3, 0, rep(1, 8)),
+  label = c("left", "top", "right", paste0("cluster-", 1:8))
+)
+
+p <- ggplot(dat5, aes(x, y, label = label)) +
+  geom_point() +
+  geom_text_repel(seed = 42, max.overlaps = 1)
+
+drawn_labels(p)
+```
+
+For a plot that is already displayed, run `grid.force()` and `grid.get()` on the
+active device. Use the same `width` and `height` as your final figure to get the
+same labels.
+
 ### Do not repel labels from data points
 
 Set `point.size = NA` to prevent label repulsion away from data points.
