@@ -649,35 +649,28 @@ gridExtra::grid.arrange(p1, p2, p3, ncol = 3)
 
 ### Repel labels from data points with different sizes {.tabset}
 
-We can use the [continuous_scale()](https://ggplot2.tidyverse.org/reference/continuous_scale.html)
-function from ggplot2. It allows us to specify a single scale that applies to multiple aesthetics.
+Use ggplot2's [scale_size_area()](https://ggplot2.tidyverse.org/reference/scale_size.html)
+with `aesthetics = c("size", "point.size")` to apply the same area scale to the
+points and the repel layer. Map the same variable to both aesthetics.
 
-For ggrepel, we want to apply a single size scale to two aesthetics:
+- `size` controls the drawn points in `geom_point()`.
+- `point.size` gives the repel layer the size of each point.
 
-- `size`, which tells ggplot2 the size of the points to draw on the plot
-- `point.size`, which tells ggrepel the point size, so it can position the text labels away from them
-
-In the example below, there is a third `size` in the call to `geom_text_repel()` to
-specify the font size for the text labels.
+Set `size` directly in the repel layer to give every label the same font size.
 
 #### geom_text_repel()
 
 ```{r point_size_cars, echo=TRUE, fig.width=8, fig.height=4}
-my_pal <- function(range = c(1, 6)) {
-  force(range)
-  function(x) scales::rescale(x, to = range, from = c(0, 1))
-}
-
 ggplot(dat, aes(wt, mpg, label = car)) +
   geom_point(aes(size = cyl), alpha = 0.6) + # data point size
-  continuous_scale(
-    aesthetics = c("size", "point.size"), scale_name = "size",
-    palette = my_pal(c(2, 15)),
-    guide = guide_legend(override.aes = list(label = "")) # hide "a" in legend
+  scale_size_area(
+    aesthetics = c("size", "point.size"),
+    max_size = 10
   ) +
   geom_text_repel(
     aes(point.size = cyl), # data point size
     size = 5, # font size in the text labels
+    show.legend = FALSE,
     point.padding = 0, # additional padding around each point
     min.segment.length = 0, # draw all line segments
     max.time = 1, max.iter = 1e5, # stop after 1 second, or after 100,000 iterations
@@ -689,28 +682,20 @@ ggplot(dat, aes(wt, mpg, label = car)) +
 #### geom_label_repel()
 
 ```{r point_size_cars_label, echo=TRUE, fig.width=8, fig.height=4}
-my_pal <- function(range = c(1, 6)) {
-  force(range)
-  function(x) scales::rescale(x, to = range, from = c(0, 1))
-}
-
 ggplot(dat, aes(wt, mpg, label = car)) +
+  geom_point(aes(size = cyl), alpha = 0.6) + # data point size
   geom_label_repel(
     aes(point.size = cyl), # data point size
     size = 5, # font size in the text labels
+    show.legend = FALSE,
     point.padding = 0, # additional padding around each point
     min.segment.length = 0, # draw all line segments
     max.time = 1, max.iter = 1e5, # stop after 1 second, or after 100,000 iterations
     box.padding = 0.3 # additional padding around each text label
   ) +
-  # Put geom_point() after geom_label_repel, so the
-  # legend for geom_point() appears on the top layer.
-  geom_point(aes(size = cyl), alpha = 0.6) + # data point size
-  continuous_scale(
+  scale_size_area(
     aesthetics = c("size", "point.size"),
-    scale_name = "size",
-    palette = my_pal(c(2, 15)),
-    guide = guide_legend(override.aes = list(label = "")) # hide "a" in legend
+    max_size = 10
   ) +
   theme(legend.position = "right")
 ```
