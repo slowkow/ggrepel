@@ -952,20 +952,20 @@ segment to the same side:
 ```{r side, echo=TRUE, fig.width=9, fig.height=4}
 set.seed(23)
 
-dat <- data.frame(
+dat6 <- data.frame(
   x = runif(10, 70, 105),
   y = runif(10, 5, 10),
   label = LETTERS[1:10]
 )
 
-p <- ggplot(dat, aes(x, y, label = label)) +
+p <- ggplot(dat6, aes(x, y, label = label)) +
   geom_point(color = "red") +
   xlim(70, 130) +
   ylim(0, 50)
 
 p1 <- p +
   geom_label_repel(
-    nudge_x      = 110 - dat$x,
+    nudge_x      = 110 - dat6$x,
     nudge_y      = 25,
     direction    = "y",
     hjust        = 0,
@@ -977,7 +977,7 @@ p1 <- p +
 
 p2 <- p +
   geom_label_repel(
-    nudge_x      = 110 - dat$x,
+    nudge_x      = 110 - dat6$x,
     nudge_y      = 25,
     direction    = "y",
     hjust        = 0,
@@ -1518,7 +1518,7 @@ saveGIF(
 
 View the [source code for this vignette][source] on GitHub.
 
-[source]: https://github.com/slowkow/ggrepel/blob/master/vignettes/examples.Rmd
+[source]: https://github.com/slowkow/ggrepel/blob/master/vignettes/articles/examples.Rmd
 
 ## R Session Info
 

@@ -52,7 +52,11 @@ test_that("element_text_repel renders as expected", {
     scale_x_continuous(breaks = x, labels = labels) +
     scale_y_continuous(breaks = x, labels = labels) +
     scale_colour_viridis_c(breaks = x, labels = labels) +
-    guides(x.sec = "axis", y.sec = "axis") +
+    guides(
+      x.sec = "axis", y.sec = "axis",
+      # Set the order, so the legends do not swap places in some environments.
+      colour = guide_colourbar(order = 1), shape = guide_legend(order = 2)
+    ) +
     theme(
       axis.text.x.bottom = element_text_repel(
         margin = margin(t = 10),

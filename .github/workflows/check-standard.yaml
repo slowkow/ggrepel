@@ -45,6 +45,12 @@ jobs:
           extra-packages: any::rcmdcheck
           needs: check
 
+      # The snapshots are excluded from the built package by .Rbuildignore, so
+      # run the tests from the source directory instead of during R CMD check.
+      - name: Run tests
+        run: testthat::test_local(reporter = "summary")
+        shell: Rscript {0}
+
       - uses: r-lib/actions/check-r-package@v2
         with:
           args: 'c("--no-manual", "--no-tests")'

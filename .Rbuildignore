@@ -24,7 +24,7 @@ _snaps/
 ^_pkgdown\.yml$
 ^docs$
 ^pkgdown$
-^pkgdown/articles$
+^vignettes/articles$
 ^index.md$
 ^build_site.R$
 ^\.github$
