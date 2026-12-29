@@ -23,6 +23,13 @@ ggrepel 0.9.8.9999
 
 [pull request 283]: https://github.com/slowkow/ggrepel/pull/283
 
+## Bug fixes
+
+- Fix `hjust` and `vjust` alignment in `geom_text_repel()` when the text uses a font, size, or line height different from the plot default, for example with `direction = "y"` and `hjust = 0`. Also fix the text position in `geom_label_repel()`, where the offset wrongly included `box.padding`. Thanks to @greglum for this contribution in [pull request 285], which fixes [issue 190].
+
+[pull request 285]: https://github.com/slowkow/ggrepel/pull/285
+[issue 190]: https://github.com/slowkow/ggrepel/issues/190
+
 
 ggrepel 0.9.8
 ========================
