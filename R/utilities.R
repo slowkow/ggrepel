@@ -21,10 +21,13 @@ repel_panel_ratio <- function() {
   width <- convertWidth(unit(1, "npc"), "inch", valueOnly = TRUE)
   height <- convertHeight(unit(1, "npc"), "inch", valueOnly = TRUE)
   if (width <= 0 || height <= 0) {
-    rlang::abort(c(
-      "The plot panel has zero width or height.",
-      "i" = "Increase the plot dimensions or reduce the size of the legend."
-    ))
+    rlang::abort(
+      c(
+        "ggrepel: The plot panel has zero width or height.",
+        "i" = "Increase the plot dimensions or reduce the size of the legend."
+      ),
+      call = NULL
+    )
   }
 
   ratio <- width / height
