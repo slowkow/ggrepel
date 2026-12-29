@@ -30,6 +30,11 @@ ggrepel 0.9.8.9999
 [pull request 285]: https://github.com/slowkow/ggrepel/pull/285
 [issue 190]: https://github.com/slowkow/ggrepel/issues/190
 
+- Show a clear error message when the plot panel has zero width or height, for example when the legend is too large for the plot. Previously, the error was "Viewport has zero dimension(s)". Thanks to @M-Colley for this contribution in [pull request 286], which fixes [issue 113].
+
+[pull request 286]: https://github.com/slowkow/ggrepel/pull/286
+[issue 113]: https://github.com/slowkow/ggrepel/issues/113
+
 
 ggrepel 0.9.8
 ========================

@@ -243,6 +243,7 @@ GeomMarqueeRepel <- ggproto(
 #' @export
 #' @noRd
 makeContent.marqueerepeltree <- function(x) {
+  p_ratio <- repel_panel_ratio()
 
   # The padding around each bounding box.
   box_padding_x <- convertWidth( x$box.padding, "npc", valueOnly = TRUE)
@@ -282,12 +283,6 @@ makeContent.marqueerepeltree <- function(x) {
 
   # Beware the magic numbers. I do not understand them.
   # I just accept them as necessary to get the code to work.
-  p_width <- convertWidth(unit(1, "npc"), "inch", TRUE)
-  p_height <- convertHeight(unit(1, "npc"), "inch", TRUE)
-  p_ratio <- (p_width / p_height)
-  if (p_ratio > 1) {
-    p_ratio <- p_ratio ^ (1 / (1.15 * p_ratio))
-  }
   point_size <- p_ratio * convertWidth(
     to_unit(x$data$point.size), "native", valueOnly = TRUE
   ) / 13
