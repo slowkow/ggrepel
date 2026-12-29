@@ -380,9 +380,6 @@ makeContent.labelrepeltree <- function(x) {
         # Position of original data points.
         x.orig = row$x,
         y.orig = row$y,
-        # Width and height of text boxes.
-        box.width = boxes[[i]]["x2"] - boxes[[i]]["x1"],
-        box.height = boxes[[i]]["y2"] - boxes[[i]]["y1"],
         box.padding = x$box.padding,
         label.padding = x$label.padding,
         point.size = point_size[i],
@@ -445,9 +442,6 @@ makeLabelRepelGrobs <- function(
   # Position of original data points.
   x.orig = 0.5,
   y.orig = 0.5,
-  # Width and height of text boxes.
-  box.width = 0,
-  box.height = 0,
   default.units = "npc",
   box.padding = 0.25,
   label.padding = 0.25,
@@ -480,15 +474,18 @@ makeLabelRepelGrobs <- function(
     x <- unit(x, default.units)
   if (!is.unit(y))
     y <- unit(y, default.units)
-  if (!is.unit(box.width))
-    box.width <- unit(box.width, default.units)
-  if (!is.unit(box.height))
-    box.height <- unit(box.height, default.units)
+
+  # Measure text dimensions with text.gp so box.padding does not shift
+  # justified labels and text stays centered inside its rounded rectangle.
+  t_base <- textGrob(label = label, gp = text.gp)
+  # Convert to inches once, so grid does not measure the text again for each unit.
+  text_width <- convertWidth(grobWidth(t_base), "inches")
+  text_height <- convertHeight(grobHeight(t_base), "inches")
 
   t <- textGrob(
     label,
-    x - box.width * (0.5 - hjust),
-    y - box.height * (0.5 - vjust),
+    x - text_width * (0.5 - hjust),
+    y - text_height * (0.5 - vjust),
     hjust = hjust,
     vjust = vjust,
     gp = text.gp,
@@ -496,10 +493,10 @@ makeLabelRepelGrobs <- function(
   )
 
   # Compute the grob anchor position (where the grob is placed)
-  grob_x <- x - box.width * (0.5 - hjust) - label.padding * (0.5 - hjust)
-  grob_y <- y - box.height * (0.5 - vjust) - label.padding * (0.5 - vjust)
-  grob_width <- grobWidth(t) + 2 * label.padding
-  grob_height <- grobHeight(t) + 2 * label.padding
+  grob_width <- text_width + 2 * label.padding
+  grob_height <- text_height + 2 * label.padding
+  grob_x <- x - grob_width * (0.5 - hjust)
+  grob_y <- y - grob_height * (0.5 - vjust)
 
   r <- roundrectGrob(
     grob_x,

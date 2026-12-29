@@ -606,20 +606,20 @@ makeTextRepelGrobs <- function(
   # support any angle by converting to -360..360
   rot <- rot %% 360
 
-  # Instead of the width and height of the Grob we use the dimensions of the
-  # character string which are independent of rotation, matching those of
-  # a textGrob built with rot = 0.
-  # To support rotation height and width need to be expressed in units that
-  # are consistent on x and y axes, such as "char".
-  string.height <- convertHeight(stringHeight(label), "char")
-  string.width <- convertWidth(stringWidth(label), "char")
+  # Measure unrotated text using text.gp so fontsize, fontfamily, fontface,
+  # and lineheight match the bounding box computed in makeContent().
+  # Convert to physical units ("inches") so x and y share a consistent scale
+  # under rotation.
+  tg_unrot <- textGrob(label = label, rot = 0, gp = text.gp)
+  string_height <- convertHeight(grobHeight(tg_unrot), "inches")
+  string_width <- convertWidth(grobWidth(tg_unrot), "inches")
 
   rot_radians <- rot * pi / 180
 
-  x_adj <- x - cos(rot_radians) * string.width * (0.5 - hjust) +
-    sin(rot_radians) * string.height * (0.5 - vjust)
-  y_adj <- y - cos(rot_radians) * string.height * (0.5 - vjust) -
-    sin(rot_radians) * string.width * (0.5 - hjust)
+  x_adj <- x - cos(rot_radians) * string_width * (0.5 - hjust) +
+    sin(rot_radians) * string_height * (0.5 - vjust)
+  y_adj <- y - cos(rot_radians) * string_height * (0.5 - vjust) -
+    sin(rot_radians) * string_width * (0.5 - hjust)
 
   grobs <- shadowtextGrob(
     label = label,
