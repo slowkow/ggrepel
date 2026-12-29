@@ -66,6 +66,7 @@ Other contributors:
   \item Francis Barton [contributor]
   \item Yann Cohen (\href{https://orcid.org/0009-0009-0509-3609}{ORCID}) [contributor]
   \item cojiso [contributor]
+  \item Greg Lum [contributor]
 }
 
 }
